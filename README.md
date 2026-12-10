@@ -5,7 +5,7 @@
 - C++ basics: data types → loops (TLE Prime)
 - First Codeforces AC: 4A Watermelon
 - Lessons: sample passing ≠ correct (hidden test w=2); infinite loop → Timed Out; check my own test's expected output
-- Use long long for big values; "\n" instead of endl cuz its better
+- Use long long for big values; "\n" instead of endl: endl flushes the output every time, which is slow and can cause TLE.
 
 **Web dev / Git**
 - Set up SSH key and linked it to GitHub
