@@ -34,7 +34,10 @@
 - Cleaned up: removed leftover cph files from git-tutorial using grep, diff and rm; always open cp before Competitive Companion
 - nvim isn't installed: use vim (Esc, :wq) or nano
 
-**Plan decisions**
-- Terminal Reference cheat sheet made (with danger list)
-- WSL2 + Ubuntu set up in week 13, alongside Windows (not replacing it); laptop is fine for all 4 years
-- Optional Year 3: live updates (SSE + Postgres LISTEN/NOTIFY), learned from the Chai aur Code cohort
+## 13 Dec 2026 (Sun)
+
+- `>` replaces a file, `>>` adds to the end (when in doubt, use `>>`)
+- `sed '<where><what>'`: `sed -i '$d' f` deletes the last line, `'3d'` deletes line 3, `'s/old/new/g'` replaces every match. Preview without `-i` first
+- Single quotes keep text as written; inside double quotes, `$` starts a variable (`"$d"` became empty, so sed did nothing)
+- `git init` creates the hidden `.git` folder that turns a folder into a repo (never on Desktop/`~`)
+- `if` checks whether a command succeeded (exit code 0), not true/false: `if grep 2026 f; then ...; else ...; fi`. Spaces separate words, `;` separates commands
