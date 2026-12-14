@@ -41,3 +41,30 @@
 - Single quotes keep text as written; inside double quotes, `$` starts a variable (`"$d"` became empty, so sed did nothing)
 - `git init` creates the hidden `.git` folder that turns a folder into a repo (never on Desktop/`~`)
 - `if` checks whether a command succeeded (exit code 0), not true/false: `if grep 2026 f; then ...; else ...; fi`. Spaces separate words, `;` separates commands
+
+## 14 Dec 2026 (Mon)
+
+**DSA / C++ (71A Way Too Long Words: AC)**
+- `.size()` = `.length()` for strings; prefer `.size()` (works on every STL container)
+- `char + int` gives a number, not text: print pieces with `cout << a << b << c` or use `to_string()`
+- Codeforces needs a full program (`main` + `cin`/`cout`); LeetCode only needs a function
+- Before submitting: check condition boundaries (10 vs 11), smallest and largest input
+
+**Terminal (Missing Semester L2)**
+- `|` sends output into the next command; errors don't go through the pipe; a pipeline's exit code is the last command's (`set -o pipefail`)
+- A command with no file reads stdin (keyboard); Ctrl+D = end of input
+- `2>/dev/null` hides error messages but not the failure; each program picks its own exit codes
+- Shell variable vs `export`: children get a copy (like pass by value); restart the server after changing `.env`
+- Ctrl+C = SIGINT, Ctrl+\ = SIGQUIT, Ctrl+Z = pause; `kill %1` cleans up a paused job
+- `>` wipes a file (no undo): practise on throwaway files
+
+**JavaScript (ChaiCode [044], 0:00–2:17:19)**
+- Installed Node (v26 LTS); Node = a runtime, not a framework; `document` exists only in the browser
+- `const` by default, `let` when the value changes, never `var` (function-scoped, leaks out of blocks)
+- Nothing escapes a function; a missing declaration silently creates a global, so use `"use strict"`
+- One `number` type (64-bit, like `double`): `0.1 + 0.2 !== 0.3`, so store money in paise
+- No `char`: `'…'`, `"…"` and `` `…` `` are all strings; `` `${x}` `` inserts values (backticks only)
+- `return` hands a value back; `console.log` prints. Parameter vs argument
+- `console.warn`/`console.error` go to stderr; semicolons are optional (ASI), but keep `return value` on one line
+- Call stack: a stack of function calls; stack traces show it; infinite recursion overflows it
+- DOM preview: `document.getElementById("p1").textContent = …`; `confirm()` returns true/false
