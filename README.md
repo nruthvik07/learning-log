@@ -68,3 +68,10 @@
 - `console.warn`/`console.error` go to stderr; semicolons are optional (ASI), but keep `return value` on one line
 - Call stack: a stack of function calls; stack traces show it; infinite recursion overflows it
 - DOM preview: `document.getElementById("p1").textContent = …`; `confirm()` returns true/false
+
+## 15 Dec 2026
+- JS: finished [044] (4:07:02). prompt() returns string/null, Number(), "5"+"3"="53", Math.random range, multi-cursor (Ctrl+D)
+- JS programs: bill splitter (paise), grade calculator (|| truthy bug, boundaries, override first)
+- Git: js-practice on GitHub, git rm --cached, .gitignore, git diff, git restore
+- CP: 1A Theatre Square AC (1000), V Replace Word AC. long long, bounds check, edge-case checklist
+
