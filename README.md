@@ -92,3 +92,40 @@
 - **T:** Get a correct solution that also handles inputs up to 10⁹.
 - **A:** Reduced it to 1D on paper (one line of tiles), found the round-up rule (add a tile only when n % a ≠ 0), then combined both sides. Ran extra tests beyond the sample: one caught an addition bug that the sample hid, and a max-size test showed int overflow at 10¹⁸ → switched to long long.
 - **R:** Accepted on the first submission. Lessons: shrink the problem when stuck, and the sample passing ≠ correct.
+
+## 16 Dec 2026 (Wed) — end of week 1
+
+### Done
+- 3 tiny programs: temperature converter (C/F/K), palindrome check, FizzBuzz → week 1 = 5/5 ✔
+- First open-source PR: firstcontributions #130056 (open, waiting for review)
+- CP: Floor Tiles (my own variant of Theatre Square), solved in ~20–25 min, no hints
+- Fixed VS Code: trimTrailingWhitespace + insertFinalNewline → false
+
+### JS
+- `.toUpperCase()`: normalise input once at the top, then compare (`u === "C"`), no repeated `|| "c"`
+- `.length` is a property, no `()`; `word[0]` reads one character
+- Two pointers (left/right moving inward) + `break` at the first mismatch
+- Most specific condition first: FizzBuzz (15) before Fizz (3) / Buzz (5); `i % 15` works because LCM(3,5) = 15
+- `let a, b = 0` only sets `b`; `a` stays undefined → `a++` gives NaN. Give every variable its own value
+- camelCase in JS (`newWord`), snake_case in Python; a convention, not a rule
+
+### Git / open source
+- Fork (my copy) → clone with SSH → branch (`git switch -c add-name`) → commit → `git push -u origin <branch>` → PR
+- PR direction: base = their repo/main ← head = my fork/branch
+- origin = my fork (push here), upstream = original project (fetch from here); sync, then branch, before new work
+- My editor trimmed trailing spaces on save → my 1-line change became 158 lines. Check `git diff --stat` before every PR
+- Fix: `git checkout main -- file`, re-add the line, `git commit --amend --no-edit`, `git push --force-with-lease`
+- Force-push ONLY on my own branch, never on main or shared branches
+- PR templates: fill them in, tick `[x]` only what's true; `git add -p` stages chunk by chunk
+
+### CP
+- Floor Tiles: tiles per side = ceil(n/a); try both orientations, answer = `min(way1, way2)`
+- Read every variable in the statement (I assumed square tiles → wrong logic)
+- New habits: 25-min rule (then read only the approach); start each session by re-solving yesterday's mistake; mistakes notebook
+
+### Mistakes
+- Assumed a × b tiles were square: list every given value and its meaning before coding
+- Saved Contributors.md with whitespace trimming on → 157 unintended line changes
+
+### STAR
+- S: First open-source PR (first-contributions). T: Add one line. A: The commit showed 158 changed lines for a 1-line edit (spotted with help); I confirmed with `git diff -w --stat` that my editor had trimmed whitespace, rebuilt the commit cleanly, and force-pushed only my branch. R: The PR changes exactly 1 line; I changed my editor settings so it can't happen again.
