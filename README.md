@@ -69,9 +69,26 @@
 - Call stack: a stack of function calls; stack traces show it; infinite recursion overflows it
 - DOM preview: `document.getElementById("p1").textContent = …`; `confirm()` returns true/false
 
-## 15 Dec 2026
-- JS: finished [044] (4:07:02). prompt() returns string/null, Number(), "5"+"3"="53", Math.random range, multi-cursor (Ctrl+D)
-- JS programs: bill splitter (paise), grade calculator (|| truthy bug, boundaries, override first)
-- Git: js-practice on GitHub, git rm --cached, .gitignore, git diff, git restore
-- CP: 1A Theatre Square AC (1000), V Replace Word AC. long long, bounds check, edge-case checklist
+## 15 Dec 2026 (Tue)
 
+### Done
+- [044] finished · bill splitter · grade calculator · js-practice on GitHub
+- CP: 1A Theatre Square AC (1000), V Replace Word AC (both first try)
+
+### Key lessons
+- `m1 || m2 < 35` doesn't mean "any below 35". Write each comparison in full
+- prompt() gives a string → Number(); "5"+"3" = "53"
+- Money in paise; Math.floor + % for leftovers
+- Idea → plain English → code (my weak spot)
+- 10⁹ × 10⁹ → long long (operands too); bounds check before s[i+4]
+- The sample passing ≠ correct → always make my own edge cases
+- git rm --cached + .gitignore; git restore throws changes away
+
+### Mistakes
+- a % m instead of m % a: read the code back before running
+
+### STAR
+- **S:** Solving Codeforces 1A Theatre Square (rated 1000). I understood the problem but couldn't turn the idea into a formula.
+- **T:** Get a correct solution that also handles inputs up to 10⁹.
+- **A:** Reduced it to 1D on paper (one line of tiles), found the round-up rule (add a tile only when n % a ≠ 0), then combined both sides. Ran extra tests beyond the sample: one caught an addition bug that the sample hid, and a max-size test showed int overflow at 10¹⁸ → switched to long long.
+- **R:** Accepted on the first submission. Lessons: shrink the problem when stuck, and the sample passing ≠ correct.
