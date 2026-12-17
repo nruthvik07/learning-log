@@ -129,3 +129,64 @@
 
 ### STAR
 - S: First open-source PR (first-contributions). T: Add one line. A: The commit showed 158 changed lines for a 1-line edit (spotted with help); I confirmed with `git diff -w --stat` that my editor had trimmed whitespace, rebuilt the commit cleanly, and force-pushed only my branch. R: The PR changes exactly 1 line; I changed my editor settings so it can't happen again.
+## 17 Dec 2026 (Thu) — week 2, day 1
+
+### Done
+- DSA: re-solved Floor Tiles (warm-up) · TLE C++ functions lecture
+- Problems: 1 to N, Even Numbers, Timon and Pumbaa (AC), Drawing 'X'
+- Git: Learn Git Branching refresh (Intro 2–4) · SuperSimpleDev Git Part 2 (to 41:48) · all 3 practice scenarios
+- First team-style PR: branch → PR #1 → merge, in git-tutorial
+
+### C++ / DSA
+- Pass by value (`int x`) = copy, original unchanged. Pass by reference (`int &x`) = x IS the original. Pointer way: `int *x` + `change(&a)` + `*x = ...`. In C++/CP use references (no copying big vectors)
+- Drawing 'X': main diagonal `i == j`; anti-diagonal `i + j == n + 1` (1-based) / `n - 1` (0-based); centre where both are true → check it FIRST
+- Constraints tell you which edge cases exist (1 ≤ N, so `if (n == 0)` was dead code)
+- Online editors: check the language dropdown (C vs C++), since `<iostream>` doesn't exist in C
+- Codeforces shows "Happy New Year!" instead of "Accepted" around New Year (same green = AC)
+
+### Git: commands
+- `git checkout` was split: `git switch <branch>` / `git switch -c <new>` / `git restore <file>` / `git switch --detach <hash>` (detached HEAD = looking at an old commit, not on a branch; return with `git switch main`)
+- `git log --all --graph --oneline`: branches drawn as lines
+- `git branch` (list) · `-a` (incl. GitHub's) · `-vv` (shows upstream) · `-d` (delete merged branch)
+- `git diff` = unstaged only; `git diff --staged` = what the next commit contains; `--stat` = summary. Check before every commit
+- `git remote -v`: linked remotes + URLs. Check it's the right repo, SSH not HTTPS; forks show origin + upstream
+- CRLF → LF warning is harmless (Windows line endings); fix per file via VS Code status bar → LF
+
+### Git: rewriting history
+- `--amend` replaces the last commit (new hash). If already pushed → normal push rejected ("non-fast-forward")
+- `git push -f` overwrites blindly; `--force-with-lease` refuses if someone else pushed. Always use with-lease, only on MY branch, never main
+
+### Git: getting code
+- `git clone <url>`: ONCE, creates the folder + links origin. `git pull`: every time after, inside the folder
+- `git fetch` = update my "photo" of GitHub (origin/main), files unchanged. `git pull` = fetch + merge (files change)
+- `git status` "up to date" = as of my LAST fetch, so pull before starting work
+- Fast-forward = my branch just moved forward, no merge needed
+
+### Git: starting projects
+| | Scenario 1: existing project | Scenario 2: new project |
+|---|---|---|
+| Start from | laptop | GitHub |
+| Steps | init → add/commit → create EMPTY repo → `git remote add origin <SSH>` → `git push -u origin main` | create repo → `git clone` → add/commit → `git push` |
+| Linking | by hand | automatic |
+- Rule of thumb: code exists → start local; fresh project → create on GitHub + clone
+- `-u` (= `--set-upstream`): only the FIRST push of a new branch/repo. Then plain `git push`. Old tutorials say `master`; I use `main`
+- ⚠ Never `git init` in `~` or on Desktop (OneDrive). One project = one folder = one `git init` inside it. Check `pwd` first
+- Cloning an empty repo → "You appear to have cloned an empty repository" is just a note
+
+### Git: fork vs clone + team workflow
+| | Fork | Clone |
+|---|---|---|
+| Copies | GitHub → my GitHub | GitHub → my laptop |
+| How | button | `git clone` |
+| Why | copy I'm ALLOWED to push to | code on my computer |
+- Open source (no access): fork → clone my fork → branch → push → PR to theirs
+- Team (have access): clone team repo → `git pull` → `git switch -c <branch>` → commit → `git push -u origin <branch>` → PR in same repo → merge → everyone `git pull` → `git branch -d <branch>`
+- Forking is about permission, not safety; RUNNING untrusted code is the risky part
+- PR description: always 1–2 lines (what + why)
+
+### Mistakes
+- Pasted several lines → `[200~cd` (paste marker) broke the `cd`, so the rest ran in the wrong folder. Type `cd` by hand / paste one line at a time, check the prompt
+- Deleted the practice clone before finishing the demo, so re-cloned it
+
+### STAR
+- None
