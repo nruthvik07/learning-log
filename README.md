@@ -192,6 +192,28 @@
 ### STAR
 - None
 
+### Night session (17 Dec): JS objects and arrays, ahead of week 3
+
+**Lessons**
+- Array of objects ≈ array of C structs, but JS doesn't enforce shape or types (TypeScript adds that later)
+- Shadowing: a parameter with the same name as a global hides it. Plural for arrays (`users`), singular for one item (`user`)
+- Nested access reads left to right: `users[1].addresses[0].city`
+- Reading a field FROM `undefined` throws `TypeError: Cannot read properties of undefined`; read file:line:column
+- `?.` only where data is allowed to be missing; required data (e.g. a checkout address) gets an explicit check + message; "impossible" cases should crash loudly
+- `arr.length` gives the size (no sizeof needed); `arr.push(x)` adds to the end (like C++ `push_back`)
+- `return` inside a loop exits the whole function: right for "find first", wrong for "find all"
+- Collect matches with `result.push(item)` and return AFTER the loop (also gives `[]` for no matches)
+- let/const ARE hoisted but sit in the TDZ until their line runs → ReferenceError; var gives undefined
+- Use `===`, not `==`
+- Test with data that would expose bugs: 2 matches, 0 matches
+
+**Mistakes**
+- Used `users.age` inside `isLegal(user)` → read from the array, got undefined
+- `return` inside the loop → only the first match came back (my one-match test data hid it)
+- Called `.push()` on a name string instead of the results array
+- Pasted code left a duplicate `console.log` above the array → ReferenceError
+
+**Still open:** handle a missing `gender` field and the string age `"22"` in the filter assignment.
 
 ## 18 Dec 2026 (Fri) — week 2, day 2
 
@@ -199,7 +221,7 @@
 - Warm-up: Framed X (own modified problem), no logic hints
 - TLE: 041 Header Files & Namespace · 043 Set Precision & Fast IO
 - Codeforces 200B Drinks: Accepted
-- ChaiCode [050] JS for Beginners: up to <timestamp>
+- ChaiCode [050] JS for Beginners: up to <45:30>
 - js-practice: objects-practice + filter-users via branch → PR #1 → merge
 
 ### C++ / DSA
