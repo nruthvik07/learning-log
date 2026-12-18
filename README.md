@@ -129,6 +129,7 @@
 
 ### STAR
 - S: First open-source PR (first-contributions). T: Add one line. A: The commit showed 158 changed lines for a 1-line edit (spotted with help); I confirmed with `git diff -w --stat` that my editor had trimmed whitespace, rebuilt the commit cleanly, and force-pushed only my branch. R: The PR changes exactly 1 line; I changed my editor settings so it can't happen again.
+
 ## 17 Dec 2026 (Thu) — week 2, day 1
 
 ### Done
@@ -190,3 +191,44 @@
 
 ### STAR
 - None
+
+
+## 18 Dec 2026 (Fri) — week 2, day 2
+
+### Done
+- Warm-up: Framed X (own modified problem), no logic hints
+- TLE: 041 Header Files & Namespace · 043 Set Precision & Fast IO
+- Codeforces 200B Drinks: Accepted
+- ChaiCode [050] JS for Beginners: up to <timestamp>
+- js-practice: objects-practice + filter-users via branch → PR #1 → merge
+
+### C++ / DSA
+- `long long` = how BIG an integer can be; `fixed` + `setprecision(n)` = how a DECIMAL is printed
+- Use `fixed << setprecision(n)` for decimal answers (averages, division, "error ≤ 1e-6"); plain cout gives 6 significant digits → 1.23457e+06 = WA
+- `ios::sync_with_stdio(false);` stops syncing with printf/scanf · `cin.tie(nullptr);` stops flushing cout before every cin · `cout.tie(nullptr)` does nothing (cout isn't tied to anything)
+- After these: never mix printf with cout; use "\n" not endl; interactive problems need a manual flush
+- Need an array only if values are used again later; otherwise read into one variable and accumulate
+- `double p[n]` = VLA, a GCC extension, not standard C++
+
+### JS
+- Declarations are hoisted, values are not: var → undefined; let/const → TDZ (from block start to the declaration line) → "Cannot access before initialization"; function declarations hoisted whole
+- "not defined" = never declared; "before initialization" = TDZ
+- Truthy/falsy: 8 falsy values (false, 0, -0, 0n, "", null, undefined, NaN); "0", "false", [], {} are truthy. `if (count)` fails when count is 0
+- `fn` = the function itself (a value); `fn()` = run it. Functions can be stored, returned, passed around
+- Closure = inner function remembers outer variables; currying = one argument per call, built on closures
+
+### Git / GitHub
+- Delete a branch in both places: GitHub button + `git branch -d`. Pull FIRST, then delete
+- `-d` refuses unmerged work; `-D` force-deletes
+- `git fetch --prune` removes stale origin/<branch> names
+- `git restore <file>` throws away uncommitted experiments; Tab completes branch names
+- Star = bookmark/like a repo (use it for my GSoC shortlist); don't star my own
+
+### Mistakes
+- Framed X: border checked only `j` first; loop started at 0 with 1-based formulas; printed digit 0 instead of letter O
+- Drinks rewrite: dropped `s = 0` → uninitialized local = garbage. Always initialise accumulators
+- Ran `git branch -d` before `git pull` → warning (work was safe on GitHub)
+- Thought the value 45 was hoisted; only the declaration is
+
+### STAR
+- none
